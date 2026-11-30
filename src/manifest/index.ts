@@ -197,7 +197,7 @@ export const UNITS: Unit[] = [
 			{ src: 'templates/tsconfig.json', dest: 'tsconfig.json' },
 		],
 		devDependencies: {
-			'@types/node': '26.6.6',
+			'@types/node': '26.6.11',
 		},
 		options: [
 			{
@@ -277,7 +277,7 @@ export const UNITS: Unit[] = [
 		description: 'Baseline jsdom test setup with the common excludes.',
 		files: [{ src: 'vitest.config.ts', dest: 'vitest.config.ts' }],
 		devDependencies: {
-			vitest: '5.1.1',
+			vitest: '5.1.2',
 			jsdom: '31.0.1',
 		},
 		packageJsonPatch: {
@@ -296,7 +296,7 @@ export const UNITS: Unit[] = [
 		files: [{ src: 'opt-in/playwright/playwright.config.ts', dest: 'playwright.config.ts' }],
 		devDependencies: {
 			'@playwright/test': '1.65.1',
-			'@axe-core/playwright': '4.14.0',
+			'@axe-core/playwright': '4.14.1',
 		},
 		packageJsonPatch: {
 			scripts: {
@@ -341,7 +341,7 @@ export const UNITS: Unit[] = [
 		files: [{ src: 'opt-in/husky-precommit/.husky/pre-commit', dest: '.husky/pre-commit' }],
 		devDependencies: {
 			'husky': '9.1.7',
-			'lint-staged': '17.6.2',
+			'lint-staged': '17.6.3',
 		},
 		packageJsonPatch: {
 			// `prepare` is npm's lifecycle hook for fresh clones — running it
