@@ -10,8 +10,8 @@ export const OXLINT_FLAVORS: OxlintFlavor[] = ['base', 'react', 'next'];
 // the minimum version. Bump oxlint and oxlint-tsgolint together so tsgolint never
 // falls below it.
 export const OXC_DEV_DEPENDENCIES: Record<string, string> = {
-	'oxlint': '1.96.0',
-	'oxfmt': '0.81.0',
+	'oxlint': '1.97.0',
+	'oxfmt': '0.82.0',
 	'oxlint-tsgolint': '7.0.2009',
 };
 
