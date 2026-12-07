@@ -226,7 +226,7 @@ export const UNITS: Unit[] = [
 		description: 'CSS linting with stylelint-config-standard plus a Tailwind-aware preset.',
 		files: [{ src: 'stylelint.config.mjs', dest: 'stylelint.config.mjs' }],
 		devDependencies: {
-			'stylelint': '18.1.0',
+			'stylelint': '18.2.0',
 			'stylelint-config-standard': '41.1.0',
 			'@dreamsicle.io/stylelint-config-tailwindcss': '1.3.2',
 		},
@@ -295,7 +295,7 @@ export const UNITS: Unit[] = [
 		description: 'Mobile-first device matrix with @axe-core/playwright wired up.',
 		files: [{ src: 'opt-in/playwright/playwright.config.ts', dest: 'playwright.config.ts' }],
 		devDependencies: {
-			'@playwright/test': '1.65.1',
+			'@playwright/test': '1.65.2',
 			'@axe-core/playwright': '4.14.1',
 		},
 		packageJsonPatch: {
@@ -324,7 +324,7 @@ export const UNITS: Unit[] = [
 		],
 		dependencies: {
 			'clsx': '2.1.1',
-			'tailwind-merge': '3.7.1',
+			'tailwind-merge': '3.7.3',
 		},
 		// cn() uses tailwind-merge, which only earns its keep if Tailwind is
 		// actually doing the styling. Without it the utility runs but does
@@ -341,7 +341,7 @@ export const UNITS: Unit[] = [
 		files: [{ src: 'opt-in/husky-precommit/.husky/pre-commit', dest: '.husky/pre-commit' }],
 		devDependencies: {
 			'husky': '9.1.7',
-			'lint-staged': '17.6.3',
+			'lint-staged': '17.7.0',
 		},
 		packageJsonPatch: {
 			// `prepare` is npm's lifecycle hook for fresh clones — running it
@@ -416,7 +416,7 @@ export const UNITS: Unit[] = [
 			{ src: 'opt-in/monorepo/turbo.json', dest: 'turbo.json' },
 		],
 		devDependencies: {
-			turbo: '2.11.13',
+			turbo: '2.11.14',
 		},
 	},
 ];
