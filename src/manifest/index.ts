@@ -197,7 +197,7 @@ export const UNITS: Unit[] = [
 			{ src: 'templates/tsconfig.json', dest: 'tsconfig.json' },
 		],
 		devDependencies: {
-			'@types/node': '26.6.11',
+			'@types/node': '26.6.12',
 		},
 		options: [
 			{
@@ -278,7 +278,7 @@ export const UNITS: Unit[] = [
 		files: [{ src: 'vitest.config.ts', dest: 'vitest.config.ts' }],
 		devDependencies: {
 			vitest: '5.1.2',
-			jsdom: '31.0.1',
+			jsdom: '31.3.0',
 		},
 		packageJsonPatch: {
 			scripts: {
@@ -295,7 +295,7 @@ export const UNITS: Unit[] = [
 		description: 'Mobile-first device matrix with @axe-core/playwright wired up.',
 		files: [{ src: 'opt-in/playwright/playwright.config.ts', dest: 'playwright.config.ts' }],
 		devDependencies: {
-			'@playwright/test': '1.65.2',
+			'@playwright/test': '1.66.0',
 			'@axe-core/playwright': '4.14.1',
 		},
 		packageJsonPatch: {
