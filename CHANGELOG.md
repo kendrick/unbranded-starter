@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.1.2](https://github.com/kendrick/unbranded-starter/compare/v3.1.1...v3.1.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **manifest:** bump pins (weekly) ([#285](https://github.com/kendrick/unbranded-starter/issues/285)) ([ee4a277](https://github.com/kendrick/unbranded-starter/commit/ee4a277a2acced8d3e18cc906521c66ed7db2283))
+* **manifest:** bump pins (weekly) ([#287](https://github.com/kendrick/unbranded-starter/issues/287)) ([67c497b](https://github.com/kendrick/unbranded-starter/commit/67c497bf4930d0b1f48e8617be1cc9e8b30c897c))
+* **manifest:** bump pins (weekly) ([#288](https://github.com/kendrick/unbranded-starter/issues/288)) ([29cc923](https://github.com/kendrick/unbranded-starter/commit/29cc923c6e313b55fa2717218df78458f9066639))
+
 ## [3.1.1](https://github.com/kendrick/unbranded-starter/compare/v3.1.0...v3.1.1) (2026-11-24)
 
 
