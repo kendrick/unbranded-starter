@@ -12,6 +12,7 @@ import { isDirtyGitTree } from '../install/git';
 import { detectIndent } from '../install/run';
 import { loadCatalog, unitsDirsFor } from '../manifest/catalog';
 import { applyLintStaged } from '../manifest/lint-staged';
+import { applyGitignore } from '../manifest/gitignore';
 import { applyVscodeSettings } from '../manifest/vscode-settings';
 import { recordedSelections } from '../manifest/option-lines';
 import { applyUnitOptions } from '../manifest/options';
@@ -92,9 +93,13 @@ export function planUpdate(opts: {
 	for (const { id } of state.units) {
 		const catalogUnit = byId.get(id);
 		if (!catalogUnit) continue;
-		const unit = applyVscodeSettings(
-			applyLintStaged(applyUnitOptions(catalogUnit, selections), installedIds),
+		const unit = applyGitignore(
+			applyVscodeSettings(
+				applyLintStaged(applyUnitOptions(catalogUnit, selections), installedIds),
+				installedIds,
+			),
 			installedIds,
+			opts.units,
 		);
 		resolved.push(unit);
 		const root = opts.templateRoots?.get(id) ?? opts.pkgRoot;
