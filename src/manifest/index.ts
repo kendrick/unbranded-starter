@@ -46,7 +46,7 @@ const TYPESCRIPT_LINE_CHOICES: UnitOptionChoice[] = [
 		value: '7',
 		label: 'TypeScript 7',
 		hint: "Native compiler. typescript-eslint can't load it yet, so it pairs with oxlint",
-		devDependencies: { typescript: '7.0.2' },
+		devDependencies: { typescript: '7.1.2' },
 	},
 	{
 		value: '6',
@@ -295,7 +295,7 @@ export const UNITS: Unit[] = [
 		description: 'Mobile-first device matrix with @axe-core/playwright wired up.',
 		files: [{ src: 'opt-in/playwright/playwright.config.ts', dest: 'playwright.config.ts' }],
 		devDependencies: {
-			'@playwright/test': '1.66.0',
+			'@playwright/test': '1.66.1',
 			'@axe-core/playwright': '4.14.1',
 		},
 		packageJsonPatch: {
@@ -341,7 +341,7 @@ export const UNITS: Unit[] = [
 		files: [{ src: 'opt-in/husky-precommit/.husky/pre-commit', dest: '.husky/pre-commit' }],
 		devDependencies: {
 			'husky': '9.1.7',
-			'lint-staged': '17.7.0',
+			'lint-staged': '17.7.1',
 		},
 		packageJsonPatch: {
 			// `prepare` is npm's lifecycle hook for fresh clones — running it
@@ -416,7 +416,7 @@ export const UNITS: Unit[] = [
 			{ src: 'opt-in/monorepo/turbo.json', dest: 'turbo.json' },
 		],
 		devDependencies: {
-			turbo: '2.11.14',
+			turbo: '2.11.17',
 		},
 	},
 ];
