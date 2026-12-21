@@ -57,6 +57,7 @@ const TOP_LEVEL_KEYS = new Set([
 	'files',
 	'options',
 	'recommendedExtensions',
+	'gitignore',
 	'implies',
 	'excludes',
 	'requires',
@@ -167,6 +168,8 @@ function validateStructure(obj: Record<string, unknown>, issues: UnitIssue[]): v
 
 	if (obj.recommendedExtensions !== undefined)
 		checkStringArray(obj.recommendedExtensions, 'recommendedExtensions', checkPlainString, issues);
+	if (obj.gitignore !== undefined)
+		checkStringArray(obj.gitignore, 'gitignore', checkGitignoreLine, issues);
 	if (obj.implies !== undefined) checkStringArray(obj.implies, 'implies', checkIdPattern, issues);
 	if (obj.excludes !== undefined)
 		checkStringArray(obj.excludes, 'excludes', checkIdPattern, issues);
@@ -480,6 +483,14 @@ function checkNonEmptyString(value: unknown, path: string, issues: UnitIssue[]):
 		return;
 	}
 	if (value.length === 0) issues.push({ path, expected: 'a non-empty string', got: '""' });
+}
+
+// Each entry is appended to .gitignore as one line; an embedded newline would
+// smuggle extra lines past the append-if-missing dedupe.
+function checkGitignoreLine(value: unknown, path: string, issues: UnitIssue[]): void {
+	checkNonEmptyString(value, path, issues);
+	if (typeof value === 'string' && /[\r\n]/.test(value))
+		issues.push({ path, expected: 'a single line (no newline)', got: JSON.stringify(value) });
 }
 
 function checkEnum(

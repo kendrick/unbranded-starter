@@ -35,6 +35,7 @@
 		}
 	],
 	"recommendedExtensions": ["dbaeumer.vscode-eslint"],
+	"gitignore": ["fixture-out/"],
 	"implies": ["fixture-minimal"],
 	"excludes": ["fixture-conflicting"],
 	"requires": ["fixture-minimal"],

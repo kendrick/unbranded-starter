@@ -356,6 +356,49 @@ describe('validateUnitDefinition', () => {
 			});
 		});
 
+		it('accepts a gitignore array of single-line entries', () => {
+			const result = validateUnitDefinition({ ...validBase(), gitignore: ['coverage/', '*.log'] });
+			expect(result.ok).toBe(true);
+		});
+
+		it('rejects a non-array gitignore', () => {
+			const result = validateUnitDefinition({ ...validBase(), gitignore: 'coverage/' });
+			expect(result.ok).toBe(false);
+			if (result.ok) return;
+			expect(result.issues).toContainEqual({
+				path: 'gitignore',
+				expected: 'an array',
+				got: 'string',
+			});
+		});
+
+		it.each(['dist/\n.env', 'dist/\r'])(
+			'rejects a newline-bearing gitignore entry (%j)',
+			(line) => {
+				const result = validateUnitDefinition({ ...validBase(), gitignore: ['ok/', line] });
+				expect(result.ok).toBe(false);
+				if (result.ok) return;
+				expect(result.issues).toEqual([
+					{
+						path: 'gitignore[1]',
+						expected: 'a single line (no newline)',
+						got: JSON.stringify(line),
+					},
+				]);
+			},
+		);
+
+		it('rejects an empty gitignore entry', () => {
+			const result = validateUnitDefinition({ ...validBase(), gitignore: [''] });
+			expect(result.ok).toBe(false);
+			if (result.ok) return;
+			expect(result.issues).toContainEqual({
+				path: 'gitignore[0]',
+				expected: 'a non-empty string',
+				got: '""',
+			});
+		});
+
 		it('accumulates every issue from a badly-formed definition in one pass', () => {
 			const result = validateUnitDefinition({
 				id: 'Bad_Id',
