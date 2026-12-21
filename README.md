@@ -18,7 +18,7 @@
 
 Add your preferred tooling to any project, new or existing, using the package manager you already have.
 
-Sixteen à la carte units, pinned for reproducibility, that merge into what's already there instead of overwriting it.
+Seventeen à la carte units, pinned for reproducibility, that merge into what's already there instead of overwriting it.
 
 - [Why unbranded](#why-unbranded)
 - [Quickstart](#quickstart)
@@ -103,12 +103,13 @@ In the picker, a row with options shows each option's current value on its tag. 
 
 ## What You Can Install
 
-Sixteen units, grouped by category. Selecting one can pull in others: either lint unit (oxlint + oxfmt or ESLint) implies TypeScript, PostCSS and shadcn/ui imply Tailwind, and the GitHub Actions unit implies the lint and test units its workflow runs. Auto-added units are tagged `(auto)` in the plan.
+Seventeen units, grouped by category. Selecting one can pull in others: either lint unit (oxlint + oxfmt or ESLint) implies TypeScript, PostCSS and shadcn/ui imply Tailwind, and the GitHub Actions unit implies the lint and test units its workflow runs. Auto-added units are tagged `(auto)` in the plan.
 
 **Foundation**
 
 - **EditorConfig** — cross-editor whitespace and charset rules.
 - **Git attributes** — normalizes line endings to LF and marks the common binaries so diffs and merges stay clean.
+- **Git ignore** — ignores `node_modules/`, and each unit you pick adds the build and test output it produces (`coverage/`, `*.tsbuildinfo`, Playwright reports, `.turbo/`).
 - **Node version pin** — writes `.nvmrc`, `engines.node`, and the Corepack `packageManager` field from your running toolchain, so all three agree instead of drifting apart.
 
 **Linting**

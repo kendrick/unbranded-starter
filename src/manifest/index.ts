@@ -112,6 +112,16 @@ export const UNITS: Unit[] = [
 		],
 	},
 	{
+		id: 'core-gitignore',
+		category: 'foundation',
+		label: 'Git ignore',
+		description: 'Ignores node_modules; other units add the build and test output they produce.',
+		// The content is a stand-in: applyGitignore swaps in the union of the selected
+		// units' lines, and append-if-missing keeps whatever the user already had.
+		gitignore: ['node_modules/'],
+		files: [{ content: 'node_modules/\n', dest: '.gitignore', mode: 'append-if-missing' }],
+	},
+	{
 		id: 'core-node-version',
 		category: 'foundation',
 		label: 'Node version pin',
@@ -191,6 +201,7 @@ export const UNITS: Unit[] = [
 		label: 'TypeScript',
 		description:
 			'Strict suite with noUncheckedIndexedAccess plus the rest, with Node-only or DOM lib types.',
+		gitignore: ['*.tsbuildinfo'],
 		files: [
 			// A small tsconfig.json that extends the base. The plan calls this
 			// out specifically — `extends` beats deep-merging for clarity.
@@ -275,6 +286,7 @@ export const UNITS: Unit[] = [
 		category: 'test',
 		label: 'Vitest',
 		description: 'Baseline jsdom test setup with the common excludes.',
+		gitignore: ['coverage/'],
 		files: [{ src: 'vitest.config.ts', dest: 'vitest.config.ts' }],
 		devDependencies: {
 			vitest: '5.1.2',
@@ -293,6 +305,7 @@ export const UNITS: Unit[] = [
 		category: 'e2e',
 		label: 'Playwright + axe',
 		description: 'Mobile-first device matrix with @axe-core/playwright wired up.',
+		gitignore: ['test-results/', 'playwright-report/', 'blob-report/'],
 		files: [{ src: 'opt-in/playwright/playwright.config.ts', dest: 'playwright.config.ts' }],
 		devDependencies: {
 			'@playwright/test': '1.66.1',
@@ -411,6 +424,7 @@ export const UNITS: Unit[] = [
 		label: 'pnpm workspace + Turbo',
 		description:
 			'Workspace yaml with build-script approvals for esbuild/sharp/unrs-resolver (pnpm 10 and 11) and a turbo.json baseline.',
+		gitignore: ['.turbo/'],
 		files: [
 			{ src: 'opt-in/monorepo/pnpm-workspace.yaml', dest: 'pnpm-workspace.yaml' },
 			{ src: 'opt-in/monorepo/turbo.json', dest: 'turbo.json' },
