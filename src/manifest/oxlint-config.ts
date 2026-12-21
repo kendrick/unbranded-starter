@@ -12,7 +12,7 @@ export const OXLINT_FLAVORS: OxlintFlavor[] = ['base', 'react', 'next'];
 export const OXC_DEV_DEPENDENCIES: Record<string, string> = {
 	'oxlint': '1.98.0',
 	'oxfmt': '0.83.0',
-	'oxlint-tsgolint': '7.0.2009',
+	'oxlint-tsgolint': '7.1.2000',
 };
 
 // oxlint drops a rule whose plugin isn't listed here without a word, so this list

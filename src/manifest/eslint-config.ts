@@ -25,7 +25,7 @@ const REACT_DEPS: Record<string, string> = {
 };
 
 const NEXT_DEPS: Record<string, string> = {
-	'@next/eslint-plugin-next': '16.5.1',
+	'@next/eslint-plugin-next': '16.5.3',
 };
 
 // The exact devDependencies a flavor installs. Pinned like every other unit; the
