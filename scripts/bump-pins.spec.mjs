@@ -9,6 +9,7 @@ import {
 	planBumps,
 	rewritePackageJson,
 	rewritePins,
+	ridersFor,
 	skipLoopUnits,
 } from './bump-pins.mjs';
 import { GROUPED_HEAD } from './pin-health-controller.mjs';
@@ -75,6 +76,14 @@ describe('planBumps with held lines', () => {
 		expect(planBumps(report)).toEqual([
 			{ name: 'typescript', from: '6.0.3', to: '6.0.5', units: ['core-typescript'] },
 		]);
+	});
+});
+
+describe('ridersFor', () => {
+	it('carries tsdown along only when the root typescript range moved', () => {
+		expect(ridersFor(['vitest', 'typescript'])).toEqual(['tsdown']);
+		expect(ridersFor(['vitest'])).toEqual([]);
+		expect(ridersFor([])).toEqual([]);
 	});
 });
 

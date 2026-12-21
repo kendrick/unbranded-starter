@@ -56,11 +56,14 @@ describe("manifest pins match this repo's own installed majors", () => {
 	});
 
 	it("reports the real manifest's typescript when the install matches neither of its lines", () => {
-		// Against UNITS, not the fixture, so a line dropped or re-pinned in the
-		// manifest shows up here instead of passing silently.
-		expect(findPinDrift(UNITS, (name) => (name === 'typescript' ? '5.9.3' : undefined))).toEqual([
-			'typescript: manifest pins 7.0.2 or 6.0.3, node_modules has 5.9.3',
-		]);
+		// Checked against UNITS, not the fixture, so a dropped line or a line moved to
+		// another major fails here. The regex matches majors only, because the weekly
+		// bump moves exact versions and an exact string failed CI on every TS bump (#290).
+		const drift = findPinDrift(UNITS, (name) => (name === 'typescript' ? '5.9.3' : undefined));
+		expect(drift).toHaveLength(1);
+		expect(drift[0]).toMatch(
+			/^typescript: manifest pins 7\.\d+\.\d+ or 6\.\d+\.\d+, node_modules has 5\.9\.3$/,
+		);
 	});
 
 	it("skips ranges and packages this repo doesn't install", () => {
