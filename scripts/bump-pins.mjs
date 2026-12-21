@@ -149,6 +149,19 @@ function sh(command, args, opts = {}) {
 	return execFileSync(command, args, { encoding: 'utf-8', ...opts });
 }
 
+// Build tools that call TypeScript's compiler API but aren't manifest pins, so planBumps never moves them. Under TS 7.1, tsdown 0.23.0's rolldown-plugin-dts found `ts.sys` undefined and failed the build on #290. A typescript bump updates these to latest in the same commit, so the compiler and the tools that call it move together.
+export const TS_API_RIDERS = ['tsdown'];
+export const ridersFor = (applied) => (applied.includes('typescript') ? TS_API_RIDERS : []);
+
+function writePackageJson(pkgResult) {
+	if (pkgResult.applied.length === 0) return;
+	writeFileSync('package.json', pkgResult.source);
+	// CI installs with --frozen-lockfile, so a package.json bump with no matching pnpm-lock.yaml update would open a PR that can't pass its own gate. The caller's `git commit -am` stages the tracked lockfile this produces.
+	sh('pnpm', ['install', '--lockfile-only']);
+	const riders = ridersFor(pkgResult.applied);
+	if (riders.length > 0) sh('pnpm', ['update', '--latest', '--lockfile-only', ...riders]);
+}
+
 const missedLine = (head, missed) =>
 	`${head}: no pin literal found for ${[...missed].join(', ')} — manifest moved since outdated ran?\n`;
 
@@ -197,10 +210,7 @@ function bumpGrouped(groups, { dryRun, base, openAutoMergePr }) {
 
 	sh('git', ['checkout', '-B', GROUPED_HEAD, base]);
 	for (const [path, source] of sources) writeFileSync(path, source);
-	if (pkgResult.applied.length > 0) {
-		writeFileSync('package.json', pkgResult.source);
-		sh('pnpm', ['install', '--lockfile-only']);
-	}
+	writePackageJson(pkgResult);
 	// main only takes squash merges, so one commit is all that survives anyway.
 	const title = 'fix(manifest): bump pins (weekly)';
 	sh('git', ['commit', '-am', `${title}\n\n${all.map(line).join('\n')}`]);
@@ -345,15 +355,7 @@ function main() {
 			// package.json is an opportunistic extra target, not a manifest source:
 			// its misses are expected (turbo, husky, @playwright/test carry no
 			// devDependencies counterpart) and do not set `failed` above.
-			const pkgResult = rewritePackageJson(readFileSync('package.json', 'utf-8'), bumps);
-			if (pkgResult.applied.length > 0) {
-				writeFileSync('package.json', pkgResult.source);
-				// CI installs with --frozen-lockfile, so a package.json bump with
-				// no matching pnpm-lock.yaml update would open a PR that can't
-				// pass its own gate. `git commit -am` below already stages the
-				// tracked lockfile this produces.
-				sh('pnpm', ['install', '--lockfile-only']);
-			}
+			writePackageJson(rewritePackageJson(readFileSync('package.json', 'utf-8'), bumps));
 
 			const title = `fix(manifest): bump ${unit} pins`;
 			sh('git', ['commit', '-am', `${title}\n\n${lines.join('\n')}`]);
