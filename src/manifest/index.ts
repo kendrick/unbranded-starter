@@ -226,7 +226,7 @@ export const UNITS: Unit[] = [
 		description: 'CSS linting with stylelint-config-standard plus a Tailwind-aware preset.',
 		files: [{ src: 'stylelint.config.mjs', dest: 'stylelint.config.mjs' }],
 		devDependencies: {
-			'stylelint': '18.2.0',
+			'stylelint': '18.3.0',
 			'stylelint-config-standard': '41.1.0',
 			'@dreamsicle.io/stylelint-config-tailwindcss': '1.3.2',
 		},
