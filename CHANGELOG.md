@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.0](https://github.com/kendrick/unbranded-starter/compare/v3.1.2...v3.2.0) (2026-12-29)
+
+
+### Features
+
+* **manifest:** add core-gitignore, built from the selected units ([#297](https://github.com/kendrick/unbranded-starter/issues/297)) ([9ced759](https://github.com/kendrick/unbranded-starter/commit/9ced7599d443c9e0b629cfdfd352f2f8270da883))
+
 ## [3.1.2](https://github.com/kendrick/unbranded-starter/compare/v3.1.1...v3.1.2) (2026-12-21)
 
 
