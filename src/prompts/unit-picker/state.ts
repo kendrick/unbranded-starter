@@ -1,6 +1,7 @@
 import type { AnyUnit } from '../../manifest/types';
 import type { PickerOption } from './options';
 import { applyLintStaged } from '../../manifest/lint-staged';
+import { applyGitignore } from '../../manifest/gitignore';
 import { applyVscodeSettings } from '../../manifest/vscode-settings';
 import { applyUnitOptions } from '../../manifest/options';
 import { allowedValues, constrain } from '../../manifest/option-lines';
@@ -240,9 +241,13 @@ export function pickerSummary(state: PickerState): { units: number; files: numbe
 	const units = state.units
 		.filter((u) => effective.has(u.id))
 		.map((u) =>
-			applyVscodeSettings(
-				applyLintStaged(applyUnitOptions(u, state.flavors), effective),
+			applyGitignore(
+				applyVscodeSettings(
+					applyLintStaged(applyUnitOptions(u, state.flavors), effective),
+					effective,
+				),
 				effective,
+				state.units,
 			),
 		);
 	return {

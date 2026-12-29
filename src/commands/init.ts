@@ -31,6 +31,7 @@ import { loadCatalog } from '../manifest/catalog';
 import { detectEslintFlavor } from '../manifest/eslint-config';
 import { IMPLIES_ONE_OF, LINE_OPTIONS } from '../manifest/index';
 import { applyLintStaged } from '../manifest/lint-staged';
+import { applyGitignore, withTrackedGitignore } from '../manifest/gitignore';
 import { applyVscodeSettings } from '../manifest/vscode-settings';
 import {
 	allowedValues,
@@ -123,7 +124,7 @@ function stateUnitsFor(catalog: Catalog, ids: string[], targetDir: string): Stat
 }
 
 // Invalid definitions don't stop a run: a units directory is a working area, and a
-// half-written unit in it shouldn't block the sixteen that are fine. It does have to
+// half-written unit in it shouldn't block the seventeen that are fine. It does have to
 // be said out loud, though, or the user reads the shorter picker as the whole story.
 function catalogNotices(catalog: Catalog): string[] {
 	return [
@@ -316,10 +317,14 @@ export async function runPlanJson(opts: {
 		process.stderr.write(`${violation}\n`);
 		return 1;
 	}
-	const units = selectedUnits.map((unit) =>
-		applyVscodeSettings(
-			applyLintStaged(applyUnitOptions(unit, optionSelections), selectedIds),
+	const units = withTrackedGitignore(selectedUnits, tracked.ids, catalog.units).map((unit) =>
+		applyGitignore(
+			applyVscodeSettings(
+				applyLintStaged(applyUnitOptions(unit, optionSelections), selectedIds),
+				selectedIds,
+			),
 			selectedIds,
+			catalog.units,
 		),
 	);
 
@@ -627,10 +632,14 @@ export async function runInit(opts: RunInitOpts = {}): Promise<RunInitResult> {
 		log.error(violation, { output: process.stderr });
 		process.exit(1);
 	}
-	const units = selectedUnits.map((unit) =>
-		applyVscodeSettings(
-			applyLintStaged(applyUnitOptions(unit, optionSelections), selectedIds),
+	const units = withTrackedGitignore(selectedUnits, tracked.ids, catalog.units).map((unit) =>
+		applyGitignore(
+			applyVscodeSettings(
+				applyLintStaged(applyUnitOptions(unit, optionSelections), selectedIds),
+				selectedIds,
+			),
 			selectedIds,
+			catalog.units,
 		),
 	);
 

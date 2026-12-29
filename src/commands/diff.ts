@@ -9,6 +9,7 @@ import { loadCatalog, unitsDirsFor } from '../manifest/catalog';
 import { UNITS } from '../manifest/index';
 import { recordedSelections } from '../manifest/option-lines';
 import { applyUnitOptions } from '../manifest/options';
+import { applyGitignore } from '../manifest/gitignore';
 import { applyVscodeSettings } from '../manifest/vscode-settings';
 import {
 	hashBuffer,
@@ -96,7 +97,11 @@ export function computeDiff(opts: ComputeDiffOpts): DiffReport {
 		// planning it would report template-updated on a clean scaffold. Generated and
 		// option-choice ops carry inline `content` with no src file, so the template
 		// hash comes from readSource's bytes below, not from plan.src on disk.
-		const unit = applyVscodeSettings(applyUnitOptions(catalogUnit, selections), installedIds);
+		const unit = applyGitignore(
+			applyVscodeSettings(applyUnitOptions(catalogUnit, selections), installedIds),
+			installedIds,
+			units,
+		);
 		const pkgRoot = opts.catalog?.templateRoots.get(id) ?? fallbackRoot;
 		for (const op of unit.files) {
 			const plan = planFileOp(op, {

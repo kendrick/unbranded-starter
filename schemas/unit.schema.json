@@ -64,6 +64,15 @@
 				"type": "string"
 			}
 		},
+		"gitignore": {
+			"description": "Lines this unit wants in .gitignore, unioned across selected units by core-gitignore. One line per entry.",
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1,
+				"pattern": "^[^\\r\\n]*$"
+			}
+		},
 		"implies": {
 			"description": "Auto-select these units too.",
 			"type": "array",

@@ -9,6 +9,7 @@ export type UnitId =
 	| 'core-editorconfig'
 	| 'core-node-version'
 	| 'core-gitattributes'
+	| 'core-gitignore'
 	| 'opt-monorepo'
 	| 'opt-husky'
 	| 'opt-playwright'
@@ -148,6 +149,10 @@ export interface UnitBase<Id extends string> {
 	// `list --json`—the public catalog is an explicit allowlist (see list.ts).
 	recommendedExtensions?: string[];
 
+	// Lines this unit wants in .gitignore. core-gitignore unions them across the
+	// selected units, so a tool's output dir is ignored only when the tool is.
+	gitignore?: string[];
+
 	// Resolver semantics during selection:
 	//   implies  — auto-select these too
 	//   excludes — symmetric; selecting either side blocks the other
@@ -165,7 +170,7 @@ export interface UnitBase<Id extends string> {
 	removeNotes?: string;
 }
 
-// The built-in catalog: ids closed to the sixteen shipped units.
+// The built-in catalog: ids closed to the seventeen shipped units.
 export type Unit = UnitBase<UnitId>;
 
 // The published authoring contract (F-14). Ids are open because a unit loaded

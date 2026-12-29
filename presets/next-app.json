@@ -3,6 +3,7 @@
 	"units": [
 		"core-editorconfig",
 		"core-gitattributes",
+		"core-gitignore",
 		"core-node-version",
 		"core-oxlint",
 		"core-typescript",
