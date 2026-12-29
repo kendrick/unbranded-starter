@@ -31,7 +31,7 @@ import { loadCatalog } from '../manifest/catalog';
 import { detectEslintFlavor } from '../manifest/eslint-config';
 import { IMPLIES_ONE_OF, LINE_OPTIONS } from '../manifest/index';
 import { applyLintStaged } from '../manifest/lint-staged';
-import { applyGitignore } from '../manifest/gitignore';
+import { applyGitignore, withTrackedGitignore } from '../manifest/gitignore';
 import { applyVscodeSettings } from '../manifest/vscode-settings';
 import {
 	allowedValues,
@@ -317,7 +317,7 @@ export async function runPlanJson(opts: {
 		process.stderr.write(`${violation}\n`);
 		return 1;
 	}
-	const units = selectedUnits.map((unit) =>
+	const units = withTrackedGitignore(selectedUnits, tracked.ids, catalog.units).map((unit) =>
 		applyGitignore(
 			applyVscodeSettings(
 				applyLintStaged(applyUnitOptions(unit, optionSelections), selectedIds),
@@ -632,7 +632,7 @@ export async function runInit(opts: RunInitOpts = {}): Promise<RunInitResult> {
 		log.error(violation, { output: process.stderr });
 		process.exit(1);
 	}
-	const units = selectedUnits.map((unit) =>
+	const units = withTrackedGitignore(selectedUnits, tracked.ids, catalog.units).map((unit) =>
 		applyGitignore(
 			applyVscodeSettings(
 				applyLintStaged(applyUnitOptions(unit, optionSelections), selectedIds),

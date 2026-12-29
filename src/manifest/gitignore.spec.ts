@@ -1,6 +1,12 @@
 import type { AnyUnit } from './types';
 import { describe, expect, it } from 'vitest';
-import { applyGitignore, buildGitignore, GITIGNORE_DEST, GITIGNORE_UNIT_ID } from './gitignore';
+import {
+	applyGitignore,
+	buildGitignore,
+	GITIGNORE_DEST,
+	GITIGNORE_UNIT_ID,
+	withTrackedGitignore,
+} from './gitignore';
 
 const unit = (id: string, gitignore?: string[]): AnyUnit => ({
 	id,
@@ -67,5 +73,21 @@ describe('applyGitignore', () => {
 
 	it('returns every other unit unchanged', () => {
 		expect(applyGitignore(vitest, new Set(['core-vitest']), units)).toBe(vitest);
+	});
+});
+
+describe('withTrackedGitignore', () => {
+	const tracked = [GITIGNORE_UNIT_ID];
+
+	it('adds a tracked core-gitignore when a selected unit declares lines', () => {
+		expect(withTrackedGitignore([vitest], tracked, units)).toEqual([vitest, core]);
+	});
+
+	it.each([
+		['core-gitignore is not tracked', [vitest], []],
+		['no selected unit declares lines', [plain], tracked],
+		['core-gitignore is already selected', [core, vitest], tracked],
+	])('leaves the selection alone when %s', (_, selected, ids) => {
+		expect(withTrackedGitignore(selected, ids, units)).toEqual(selected);
 	});
 });

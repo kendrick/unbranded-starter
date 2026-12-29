@@ -30,3 +30,20 @@ export function applyGitignore(
 		files: unit.files.map((op) => (op.dest === GITIGNORE_DEST ? { ...op, content } : op)),
 	};
 }
+
+// A run plans only the units it was asked for, so adding a tool to a project that
+// already tracks core-gitignore would skip the tool's ignore lines and leave `diff`
+// reporting drift straight after the scaffold.
+export function withTrackedGitignore(
+	selected: readonly AnyUnit[],
+	tracked: readonly string[],
+	units: readonly AnyUnit[],
+): AnyUnit[] {
+	const core = units.find((u) => u.id === GITIGNORE_UNIT_ID);
+	const owed =
+		core !== undefined &&
+		tracked.includes(GITIGNORE_UNIT_ID) &&
+		!selected.includes(core) &&
+		selected.some((u) => u.gitignore?.length);
+	return owed ? [...selected, core] : [...selected];
+}

@@ -20,7 +20,7 @@ Each entry follows this shape:
 
 **Context:** #281 specs a computed write for the `.gitignore` the unit builds from the selected units, the way opt-vscode writes `extensions.json`. A computed file is absent from `--dry-run`, report-only in `update`, judged only on the user axis by `diff`, and never refreshed when a later `init` adds a unit, so its lines would go stale as the selection changes.
 
-**Decision:** `core-gitignore` writes `.gitignore` through the `applyGitignore` generator (`src/manifest/gitignore.ts`) in `append-if-missing` mode. Each unit declares its lines in an optional `gitignore` field, `applyGitignore` unions them over the selected units, and `appendMissingLines` keeps the user's existing lines. State records `mode: 'append-if-missing'` for `.gitignore`, and AC 5 of #281 is amended to match.
+**Decision:** `core-gitignore` writes `.gitignore` through the `applyGitignore` generator (`src/manifest/gitignore.ts`) in `append-if-missing` mode. Each unit declares its lines in an optional `gitignore` field, `applyGitignore` unions them over the selected units, and `appendMissingLines` keeps the user's existing lines. When a later `init` adds a unit that declares lines, `withTrackedGitignore` puts an already-tracked `core-gitignore` back in the plan, so the new lines land without reselecting it. State records `mode: 'append-if-missing'` for `.gitignore`, and AC 5 of #281 is amended to match.
 
 **Alternatives considered:** A computed write like `.vscode/extensions.json`, rejected for the four gaps above. Hard-coding the ignore lines in the generator, rejected because each line belongs with the unit that produces the files it covers (`*.tsbuildinfo` with core-typescript, `test-results/` with opt-playwright).
 

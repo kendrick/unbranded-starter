@@ -123,6 +123,25 @@ describe('core-gitignore (e2e, #281)', () => {
 		expect(diffJson(tmp).status).toBe(0);
 	});
 
+	// A later run that names only the new unit still owes its lines.
+	it('adds the lines when a later run selects only opt-playwright', () => {
+		scaffold(tmp, ['core-gitignore', 'core-typescript']);
+
+		writeJson(join(tmp, 'recipe.json'), {
+			units: ['opt-playwright'],
+			pm: null,
+			onConflict: 'overwrite',
+			postInstall: 'none',
+		});
+		const dry = run(tmp, ['--config', 'recipe.json', '--dry-run', '--json']);
+		const plan = JSON.parse(dry.stdout) as { files: { path: string; action: string }[] };
+		expect(plan.files).toContainEqual({ path: '.gitignore', action: 'append' });
+
+		scaffold(tmp, ['opt-playwright']);
+		expect(lines(tmp)).toEqual(['node_modules/', '*.tsbuildinfo', ...PLAYWRIGHT_LINES]);
+		expect(diffJson(tmp)).toMatchObject({ status: 0, out: { drift: false } });
+	});
+
 	it('lists .gitignore in the --dry-run --json plan', () => {
 		writeJson(join(tmp, 'package.json'), { name: 'gitignore-e2e', version: '0.0.0' });
 		writeJson(join(tmp, 'recipe.json'), {
